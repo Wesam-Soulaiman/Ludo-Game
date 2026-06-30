@@ -1,61 +1,76 @@
-# Ludo Console Game
+# Ludo Game
 
-A Java console-based implementation of the classic **Ludo** board game. The project supports 2 to 4 total players, including both human players and computer-controlled bots. The bot uses an **Expectiminimax** strategy to evaluate possible moves under dice randomness.
+A console-based **Ludo game** implemented in Java.
+The project allows human players and computer-controlled bots to play Ludo from the terminal. It applies the main Ludo rules such as dice rolling, moving stones, leaving home with a six, capturing opponent stones, safe zones, extra turns, and winning when all stones reach the final destination.
+
+The project also includes an AI bot that uses the **Expectiminimax algorithm** to choose the best possible move based on the current game state and dice randomness.
+
+---
 
 ## Features
 
-- Console-based Ludo board rendered with text and ANSI colors.
-- Supports 2 to 4 total players.
-- Supports human players and AI bot players.
-- Dice rolling system with values from 1 to 6.
-- Standard Ludo movement logic:
-  - A stone can leave home only after rolling a 6.
-  - Stones move across color-specific paths.
-  - Stones can capture enemy stones.
-  - Safe zones protect stones from being captured.
-  - A player wins when all four stones reach the final position.
-- Extra turn logic when:
-  - The player rolls a 6.
-  - The player captures an enemy stone.
-  - The player completes a stone.
-- AI bot decision-making using Expectiminimax with heuristic evaluation.
+* Console-based Ludo gameplay.
+* Supports 2 to 4 total players.
+* Supports both human players and bot players.
+* Dice system with random values from 1 to 6.
+* Stones can leave the home area only when the player rolls a 6.
+* Stones move through color-specific paths.
+* Ability to capture opponent stones.
+* Safe zones where stones cannot be captured.
+* Extra turn when:
+
+  * The player rolls a 6.
+  * The player captures an opponent stone.
+  * The player completes a stone.
+* Winning condition when all four stones reach the final position.
+* AI bot that makes decisions using the Expectiminimax algorithm.
+* Object-oriented structure with separate classes for board, players, stones, dice, game state, and bot logic.
+
+---
 
 ## Technologies Used
 
-- **Java**
-- **Object-Oriented Programming**
-- **Console Input/Output**
-- **Random Dice Generation**
-- **Expectiminimax Algorithm** for bot decision-making
+* Java
+* Object-Oriented Programming
+* Console Input/Output
+* Random Dice Generation
+* Game State Simulation
+* Expectiminimax Algorithm
+
+---
 
 ## Project Structure
 
 ```text
-LudoMain/
+Ludo-Game/
 ├── src/
-│   ├── Main.java        # Entry point and game loop
-│   ├── LudoBoard.java   # Board rendering, movement rules, captures, safe zones
-│   ├── LudoBot.java     # AI bot using Expectiminimax
-│   ├── GameState.java   # Represents a simulated game state for the bot
-│   ├── Player.java      # Player data, dice roll, stones, turn state
-│   ├── Stone.java       # Stone position and status
+│   ├── Main.java        # Entry point and main game loop
+│   ├── LudoBoard.java   # Board rendering, movement, captures, safe zones, and rules
+│   ├── LudoBot.java     # Bot logic using Expectiminimax
+│   ├── GameState.java   # Simulated game state used by the bot
+│   ├── Player.java      # Player data, dice value, stones, and turn state
+│   ├── Stone.java       # Stone position, status, and color
 │   └── Dice.java        # Dice rolling logic
 ├── .gitignore
 └── README.md
 ```
 
+---
+
 ## How to Run
 
-### Option 1: Run with IntelliJ IDEA
+### Run with IntelliJ IDEA
 
-1. Open the project folder in IntelliJ IDEA.
-2. Make sure the `src` folder is marked as the source folder.
-3. Open `src/Main.java`.
+1. Open the project in IntelliJ IDEA.
+2. Open the `src` folder.
+3. Open `Main.java`.
 4. Run the `main` method.
 
-### Option 2: Run from Terminal
+---
 
-From the project root folder, compile the source files:
+### Run from Terminal
+
+From the project root folder, compile the Java files:
 
 ```bash
 javac -d out src/*.java
@@ -67,9 +82,11 @@ Then run the game:
 java -cp out Main
 ```
 
+---
+
 ## How to Play
 
-When the game starts, enter the number of human players and the number of bots.
+When the game starts, enter the number of human players and bot players.
 
 Example:
 
@@ -79,26 +96,27 @@ Example:
 
 This means:
 
-- 2 human players
-- 1 bot player
-- 3 total players
+* 2 human players
+* 1 bot player
+* 3 total players
 
-During a human turn:
+During a human player's turn:
 
-1. Press `r` to roll the dice.
-2. Use one of the following commands:
+1. Type `r` to roll the dice.
+2. Choose one of the available commands:
 
 ```text
 t <stone-number>
 ```
 
-Takes a stone out of the home area. This is only allowed when the player rolls a 6.
+This command takes a stone out of the home area.
+It is only valid when the player rolls a 6.
 
 ```text
 m <stone-number>
 ```
 
-Moves an already active stone by the dice value.
+This command moves an active stone by the dice value.
 
 Example:
 
@@ -109,42 +127,76 @@ m 2
 
 This rolls the dice and moves stone number 2.
 
-## Main Classes Explanation
+---
+
+## Main Classes
 
 ### Main.java
 
-Controls the flow of the game. It initializes players, starts the board, handles turns, reads user commands, and checks the winning condition.
+Contains the main program entry point.
+It initializes the players, starts the game loop, handles user input, manages turns, and checks when a player wins.
 
 ### LudoBoard.java
 
-Contains the main board logic. It stores the board layout, player paths, stone positions, safe zones, movement validation, captures, and board printing.
+Contains the main board logic.
+It handles board rendering, player paths, valid movement, stone placement, captures, safe zones, and win checking.
 
 ### LudoBot.java
 
-Controls the AI player. It generates possible moves and chooses the best move using the Expectiminimax algorithm. The bot evaluates moves based on reaching the end, capturing enemies, staying safe, and avoiding danger.
+Contains the AI logic for bot players.
+The bot generates possible moves and evaluates them using the Expectiminimax algorithm.
 
 ### GameState.java
 
-Represents a copy of the current game state. It is used by the bot to simulate future moves without directly changing the real board.
+Represents a simulated copy of the current game.
+It is used by the bot to test possible future moves without changing the real board directly.
 
 ### Player.java
 
-Represents a player. It stores the player color, stones, dice result, bot/human type, and turn-related flags.
+Represents a player in the game.
+It stores player color, stones, dice result, bot/human type, and turn-related information.
 
 ### Stone.java
 
-Represents one Ludo stone. It stores the stone number, color, board position, whether it is active, and whether it has completed the path.
+Represents a single Ludo stone.
+It stores the stone number, color, current position, active status, and completion status.
 
 ### Dice.java
 
-Generates a random number between 1 and 6.
+Handles dice rolling and returns a random number between 1 and 6.
+
+---
+
+## Bot Strategy
+
+The bot uses the **Expectiminimax algorithm**, which is useful for games that include both decisions and randomness.
+
+In this project:
+
+* The bot checks the possible moves.
+* It simulates future game states.
+* It evaluates each move using a heuristic score.
+* It chooses the move that gives the best expected result.
+
+The evaluation considers factors such as:
+
+* Moving stones closer to the finish.
+* Capturing enemy stones.
+* Keeping stones safe.
+* Avoiding dangerous positions.
+* Completing stones.
+
+---
 
 ## Notes
 
-- The game is fully console-based and does not include a graphical user interface.
-- ANSI colors are used in the terminal. Some terminals may display the board without colors.
-- The project does not require external libraries.
+* This project is fully console-based.
+* It does not use any external libraries.
+* ANSI colors are used in the terminal, so some terminals may display the board differently.
+* The project focuses on applying Java OOP concepts and AI-based decision-making in a board game.
+
+---
 
 ## Author
 
-This project was created as a Java implementation of the Ludo board game with bot support and game-state simulation.
+Created as a Java implementation of the Ludo board game with human players, bot players, and game-state simulation.
